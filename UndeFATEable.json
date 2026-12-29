@@ -1,0 +1,12 @@
+{
+  "Author": "GitHixy",
+  "Name": "UndeFATEable",
+  "Punchline": "FATE farming that always takes the FATE worth the most.",
+  "InternalName": "UndeFATEable",
+  "Description": "Farms FATEs in the zones you pick, choosing each one by the bicolor gemstones it pays for the time it takes. Works in every expansion.\n\nFarm for gemstones, Shared FATE ranks, relic items or job levels. It can spend the gemstones on your list while it farms, change instance when a zone runs dry, repair, eat, extract materia, call your chocobo and see to your retainers, buying the dark matter and Gysahl Greens it uses. Alone, or following a party leader.\n\nNeeds BossMod (VBM) and Mapping the Realm. Works with RotationSolver Reborn, Knightshopper, Lifestream, AutoRetainer, TextAdvance and FateLimit.\n\nType /undefateable (or /uf) to open it.",
+  "ApplicableVersion": "any",
+  "LoadPriority": 0,
+  "CanUnloadAsync": false,
+  "RepoUrl": "https://github.com/GitHixy/UndeFATEable",
+  "Tags": ["fate", "bicolor gemstones", "farming", "automation", "bossmod", "mapping the realm"]
+}
