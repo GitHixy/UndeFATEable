@@ -62,6 +62,10 @@ public static unsafe class Player
         return bags == null || item == 0 ? 0 : bags->GetInventoryItemCount(item) + bags->GetInventoryItemCount(item, true);
     }
 
+    /// <summary>A minion, roll, card or the like this character has already learned. False for what can't be learned.</summary>
+    public static bool Learned(uint item)
+        => Plugin.DataManager.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(item) is { } row && Plugin.UnlockState.IsItemUnlocked(row);
+
     public static float FlatDistance(Vector3 to) => Me is { } me ? new Vector2(me.Position.X - to.X, me.Position.Z - to.Z).Length() : float.MaxValue;
 
     /// <summary>In the air the first press lands, the next one gets off.</summary>

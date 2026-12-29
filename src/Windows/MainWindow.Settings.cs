@@ -314,11 +314,14 @@ public sealed partial class MainWindow
         {
             var w = list[i];
             var held = Player.ItemCount(w.Item);
-            var complete = w.Target > 0 && held >= w.Target;
+            var complete = Player.Learned(w.Item) || w.Target > 0 && held >= w.Target;
             ImGui.PushID(i);
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
             Icon(Belongings.Icon(w.Item), 24f);
+            ImGui.SameLine();
+            ImGui.AlignTextToFramePadding();
+            LearnedMark(w.Item);
             ImGui.SameLine();
             ImGui.AlignTextToFramePadding();
             ImGui.TextColored(complete ? Theme.Good : Theme.Text, Belongings.Name(w.Item));
@@ -336,7 +339,7 @@ public sealed partial class MainWindow
                 list[i] = w with { Target = Math.Max(0, target) };
                 Edited();
             }
-            if (ImGui.IsItemHovered()) Theme.Tooltip("0 keeps buying it for as long as the run goes on.");
+            if (ImGui.IsItemHovered()) Theme.Tooltip("0 keeps buying it for as long as the run goes on. What you've already learned is never bought.");
             ImGui.TableNextColumn();
             if (i == 0) ImGui.Dummy(new Vector2(24));
             else if (Theme.IconButton("up", FontAwesomeIcon.ArrowUp, "Before the one above", size: 24)) Swap(list, i, i - 1);
@@ -360,7 +363,8 @@ public sealed partial class MainWindow
     /// <summary>A list to search in. The item picked, null while none is.</summary>
     private uint? ItemPicker(string hint, uint id, Func<IEnumerable<(uint Id, string Name, uint Icon, string? Note)>> items)
     {
-        const int most = 60;
+        // Enough for all an expansion sells: what is still missing has to show without a search.
+        const int most = 250;
         if (!ImGui.BeginCombo($"##pick{id}", hint, ImGuiComboFlags.HeightLarge)) return null;
         if (ImGui.IsWindowAppearing())
         {
@@ -374,6 +378,8 @@ public sealed partial class MainWindow
         {
             ImGui.PushID((int)item);
             Icon(icon, 22f);
+            ImGui.SameLine();
+            LearnedMark(item);
             ImGui.SameLine();
             if (ImGui.Selectable(note == null ? name : $"{name}  ({note})")) picked = item;
             ImGui.PopID();

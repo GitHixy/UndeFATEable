@@ -157,6 +157,19 @@ public sealed partial class MainWindow : Window
         else ImGui.Image(Plugin.Textures.GetFromGameIcon(new Dalamud.Interface.Textures.GameIconLookup(icon)).GetWrapOrEmpty().Handle, new Vector2(size));
     }
 
+    /// <summary>A check mark for what's already learned. It takes the same room without one, so names stay in line.</summary>
+    private static void LearnedMark(uint item)
+    {
+        const float width = 18f;
+        var p = ImGui.GetCursorScreenPos();
+        ImGui.Dummy(new Vector2(width, ImGui.GetTextLineHeight()));
+        if (!Player.Learned(item)) return;
+        if (ImGui.IsItemHovered()) Theme.Tooltip("You've already learned this one.");
+        ImGui.PushFont(UiBuilder.IconFont);
+        ImGui.GetWindowDrawList().AddText(p, Theme.U32(Theme.Good), FontAwesomeIcon.Check.ToIconString());
+        ImGui.PopFont();
+    }
+
     // ------------------------------------------------------------------ Run
 
     private void DrawRun()

@@ -61,6 +61,8 @@ Kinds of FATE you don't like can be turned off, and right-clicking one in Run sk
 
 Put what you want in order on the Gemstones page and turn on **Spend them during the run**. When you have enough, it goes to the vendor, buys and comes back. A dear item is saved for before anything under it.
 
+A green check marks the minions, orchestrion rolls, Triple Triad cards and other unlocks your character has already learned. Those are never bought, even when they're on the list.
+
 Knightshopper asks you to allow other plugins once: the page tells you what to turn on in its settings. UndeFATEable never changes them for you.
 
 ## Between one FATE and the next

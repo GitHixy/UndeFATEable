@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1
+
+**See what you're still missing**
+
+- **New**: A green check marks the minions, orchestrion rolls, Triple Triad cards, mounts and other unlocks your character has already learned, in the item menus and on your shopping list. Thanks to Kunaiswarm for the idea.
+- **Changed**: What you've already learned is never bought, even when it's on the list. Before, an item you had bought and learned was bought again.
+- **Fixed**: The menu of items to buy stopped at 60, so some showed only in a search. Now it lists everything the expansion sells.
+
 ## 0.1.0
 
 **The first release**

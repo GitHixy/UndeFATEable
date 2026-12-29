@@ -80,13 +80,16 @@ public sealed partial class Runner
     /// <summary>The list of the expansion we farm first, then the others: the gemstones are the same.</summary>
     private List<Wish> Wishes() => [.. Config.WishesOf(Expansion), .. Config.Wishes.Where(w => w.Key != Expansion).OrderByDescending(w => w.Key).SelectMany(w => w.Value)];
 
+    /// <summary>Learning an item uses it up: by the count in the bags alone it would be bought again and again.</summary>
+    private bool PassedOver(uint item) => wontSell.Contains(item) || Player.Learned(item);
+
     private (uint Item, int Total)? WantsToBuy()
     {
         if (!Config.Shopping) return null;
         var wishes = Wishes();
-        var next = Spending.Open(wishes, Player.ItemCount, wontSell.Contains).FirstOrDefault();
+        var next = Spending.Open(wishes, Player.ItemCount, PassedOver).FirstOrDefault();
         if (next == null || Player.Gems < Spending.GoAt(Config.SpendAt, Gemstones.Price(next.Item))) return null;
-        return Spending.Next(wishes, Player.Gems, Player.ItemCount, Gemstones.Price, wontSell.Contains);
+        return Spending.Next(wishes, Player.Gems, Player.ItemCount, Gemstones.Price, PassedOver);
     }
 
     private void Begin(Errand errand)

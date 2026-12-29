@@ -17,7 +17,7 @@ public static class Spending
     /// The first thing on the list that isn't complete, as many as the gemstones pay for. The list is an order: a dear item at its
     /// top is saved for, and what's under it waits. Null when nothing can be bought now.
     /// </summary>
-    /// <param name="refused">What the vendor wouldn't sell us.</param>
+    /// <param name="refused">What not to buy: the vendor wouldn't sell it, or it's already learned.</param>
     /// <returns>The item and how many we should then hold in all.</returns>
     public static (uint Item, int Total)? Next(IEnumerable<Wish> wishes, int gems, Func<uint, int> held, Func<uint, int> price, Func<uint, bool> refused)
     {

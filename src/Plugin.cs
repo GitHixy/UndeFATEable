@@ -29,6 +29,7 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] public static IKeyState KeyState { get; private set; } = null!;
     [PluginService] public static IGameConfig GameConfig { get; private set; } = null!;
     [PluginService] public static ITextureProvider Textures { get; private set; } = null!;
+    [PluginService] public static IUnlockState UnlockState { get; private set; } = null!;
     [PluginService] public static IGameInteropProvider GameInterop { get; private set; } = null!;
 
     public static DiagnosticsLog Log { get; } = new(() => DalamudLog);
